@@ -13,4 +13,5 @@ npm run build   # static site in dist/
 
 - Orbital elements: JPL "Approximate Positions of the Planets", Table 1 (`docs/reference/`)
 - Test fixtures: JPL Horizons (`src/ephemeris/__fixtures__/`)
+- Textures: [Solar System Scope](https://www.solarsystemscope.com/textures/), CC BY 4.0 (`public/textures/CREDITS.md`)
 - Work plan: `docs/tickets/`
