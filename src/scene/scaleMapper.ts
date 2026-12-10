@@ -43,11 +43,22 @@ export function eclipticToScene([x, y, z]: Vec3): [number, number, number] {
   return [x, z, -y]
 }
 
-/** Heliocentric ecliptic position (AU) → scene position. */
-export function toScenePosition(eclipticAU: Vec3, blend = 0): [number, number, number] {
-  const r = Math.hypot(...eclipticAU)
-  if (r === 0) return [0, 0, 0]
-  const k = mapDistance(r, blend) / r
+/**
+ * Scene units per AU for a whole orbit with semi-major axis `a` (AU).
+ * The compressed view squeezes orbits by √a, but scales each orbit by one
+ * factor, so its eccentricity is exact and the Sun stays at its focus.
+ */
+export function orbitScale(semiMajorAxisAU: number, blend = 0): number {
+  return mapDistance(semiMajorAxisAU, blend) / semiMajorAxisAU
+}
+
+/** Heliocentric ecliptic position (AU) on an orbit of semi-major axis `a` → scene position. */
+export function toOrbitScenePosition(
+  eclipticAU: Vec3,
+  semiMajorAxisAU: number,
+  blend = 0,
+): [number, number, number] {
+  const k = orbitScale(semiMajorAxisAU, blend)
   const [x, y, z] = eclipticToScene(eclipticAU)
   return [x * k, y * k, z * k]
 }

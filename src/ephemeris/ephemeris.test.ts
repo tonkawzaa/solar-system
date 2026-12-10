@@ -5,6 +5,7 @@ import {
   getBodyState,
   getMoonGeocentric,
   getOrbitPath,
+  getSemiMajorAxisAU,
   J2000,
   KM_PER_AU,
   MAX_JD,
@@ -114,5 +115,11 @@ describe('Moon vs JPL Horizons', () => {
     const jd = 2460409.25
     const sunFromEarth = neg(getBodyState('earth', jd).position)
     expect(angleDeg(getMoonGeocentric(jd).position, sunFromEarth)).toBeLessThan(5)
+  })
+})
+
+describe('getSemiMajorAxisAU', () => {
+  it("should return Table 1's semi-major axis at J2000", () => {
+    expect(getSemiMajorAxisAU('earth', J2000)).toBeCloseTo(1.00000261, 8)
   })
 })

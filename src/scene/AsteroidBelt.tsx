@@ -5,7 +5,7 @@ import { getBody } from '../data/bodies'
 import { J2000 } from '../ephemeris'
 import { DEG, solveKepler } from '../ephemeris/kepler'
 import { useSimulation } from '../store/simulation'
-import { mapDistance } from './scaleMapper'
+import { orbitScale } from './scaleMapper'
 import { scaleBlend } from './scaleState'
 
 const COUNT = 3000
@@ -96,7 +96,8 @@ export function AsteroidBelt() {
       const x = r[0] * xp + r[1] * yp
       const y = r[2] * xp + r[3] * yp
       const z = r[4] * xp + r[5] * yp
-      const k = mapDistance(Math.hypot(x, y, z), blend) / Math.hypot(x, y, z)
+      // Whole-orbit scale, like the planets, so each orbit keeps its shape.
+      const k = orbitScale(a, blend)
       // Ecliptic (x, y, z) → scene (x, z, −y).
       out[i * 3] = x * k
       out[i * 3 + 1] = z * k

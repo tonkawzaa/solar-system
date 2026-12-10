@@ -1,7 +1,7 @@
 import { Vector3 } from 'three'
-import { getBody, type BodyId } from '../data/bodies'
-import { getBodyState, getMoonGeocentric } from '../ephemeris'
-import { mapRadius, toMoonOffset, toScenePosition } from './scaleMapper'
+import { getBody, type BodyId, type PlanetId } from '../data/bodies'
+import { getBodyState, getMoonGeocentric, getSemiMajorAxisAU } from '../ephemeris'
+import { mapRadius, toMoonOffset, toOrbitScenePosition } from './scaleMapper'
 
 /** Scene radius of a body at the given scale blend. */
 export function sceneRadiusOf(id: BodyId, blend: number): number {
@@ -23,5 +23,7 @@ export function scenePositionOf(id: BodyId, jd: number, blend: number, out = new
     )
     return out.set(out.x + offset[0], out.y + offset[1], out.z + offset[2])
   }
-  return out.set(...toScenePosition(getBodyState(id, jd).position, blend))
+  if (body.kind === 'star') return out.set(0, 0, 0)
+  const a = getSemiMajorAxisAU(id as PlanetId, jd)
+  return out.set(...toOrbitScenePosition(getBodyState(id, jd).position, a, blend))
 }

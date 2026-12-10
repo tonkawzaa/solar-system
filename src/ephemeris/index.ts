@@ -1,4 +1,4 @@
-import { getBody, type BodyId } from '../data/bodies'
+import { getBody, type BodyId, type PlanetId } from '../data/bodies'
 import { auPerDayToKmS, ellipsePoints, KM_PER_AU, planetElementsAt, stateFromElements } from './kepler'
 import { moonGeocentric } from './moon'
 import { isInSupportedRange } from './time'
@@ -63,6 +63,12 @@ export function distanceBetweenAU(a: BodyId, b: BodyId, jd: number): number {
   const pa = getBodyState(a, jd).position
   const pb = getBodyState(b, jd).position
   return Math.hypot(pa[0] - pb[0], pa[1] - pb[1], pa[2] - pb[2])
+}
+
+/** A planet's osculating semi-major axis at `jd`, AU. */
+export function getSemiMajorAxisAU(id: PlanetId, jd: number): number {
+  assertRange(jd)
+  return planetElementsAt(getBody(id).orbit!, jd).a
 }
 
 /** Points around a planet's orbit at `jd` (AU, heliocentric ecliptic J2000). */
